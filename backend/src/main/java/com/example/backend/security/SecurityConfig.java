@@ -48,6 +48,11 @@ public class SecurityConfig {
                 // 3. Definir rutas públicas y privadas
                 .authorizeHttpRequests(auth -> auth
                         // 🔓 RUTAS PÚBLICAS
+
+                        // --- AGREGA ESTAS LÍNEAS PARA SWAGGER ---
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        // ---------------------------------------
+
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/productos/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/pedidos/**").permitAll()
