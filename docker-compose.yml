@@ -24,7 +24,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: "jdbc:mysql://db:3306/gestion_polleria?allowPublicKeyRetrieval=true&useSSL=false"
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_DATASOURCE_PASSWORD: 74418228
     ports:
       - "8081:8080"
 
