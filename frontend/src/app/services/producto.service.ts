@@ -1,19 +1,25 @@
-import { inject, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Producto } from '../models/producto';
+import { environment } from '../../environments/environment';
 
-@Service()
+@Injectable({
+  providedIn: 'root'
+})
 export class ProductoService {
-    private http = inject(HttpClient);
-  private apiUrl = 'https://proyecto-gestion-restaurante.onrender.com/api/productos';
+
+  private http = inject(HttpClient);
+  private apiUrl = `${environment.apiUrl}/productos`;
 
   listar(): Observable<Producto[]> {
     return this.http.get<Producto[]>(this.apiUrl);
   }
 
   listarPorCategoria(categoria: string): Observable<Producto[]> {
-    return this.http.get<Producto[]>(`${this.apiUrl}?categoria=${categoria}`);
+    return this.http.get<Producto[]>(
+      `${this.apiUrl}?categoria=${encodeURIComponent(categoria)}`
+    );
   }
 
   obtener(id: number): Observable<Producto> {
